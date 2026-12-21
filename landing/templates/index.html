@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>photo_attendance — Apple-Inspired AI Attendance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+</head>
+
+<body>
+    <!-- Translucent Sticky Apple-Style Sub-Nav -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <img src="{{ url_for('static', filename='img/app_logo.png') }}" alt="photo_attendance Logo">
+                <span class="logo-text">photo_attendance</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#intelligence">Intelligence</a>
+                <a href="#teacher-journey">Faculty</a>
+                <a href="#student-journey">Students</a>
+                <a href="#specs">Tech Specs</a>
+            </div>
+
+            <div class="nav-cta">
+                <a href="{{ app_url|default('http://localhost:8501') }}" class="btn-nav-pill">Launch App</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Chapter: Pure Obsidian Dark Stage -->
+    <header class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-content reveal-up">
+            <p class="hero-eyebrow">photo_attendance &middot; AI Campus Edition</p>
+            <h1 class="hero-title">Attendance.<br><span>Reimagined.</span></h1>
+            <p class="hero-subtitle">
+                Precision classroom presence powered by 128-D facial recognition and sequential voice biometrics.
+                Zero roll calls. Instant roster verification.
+            </p>
+            <div class="hero-actions">
+                <a href="{{ app_url|default('http://localhost:8501') }}" class="btn-apple-primary">
+                    Start AI Attendance
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M9 5l7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#overview" class="btn-apple-link">
+                    Explore the architecture
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M9 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-stage reveal-scale">
+            <div class="device-bezel">
+                <div class="bezel-topbar">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="bezel-url">photo_attendance &mdash; FaceID Classroom Scan</span>
+                </div>
+                <img src="{{ url_for('static', filename='img/demo/snap-teacher-flow-5.2-photo-attendance.png') }}"
+                    alt="photo_attendance Multi-Face Classroom Scan">
+            </div>
+
+            <div class="glass-spec spec-left">
+                <span class="spec-kicker">Vision Engine</span>
+                <strong>128-D Embeddings</strong>
+                <small>Dlib ResNet + Linear SVM</small>
+            </div>
+
+            <div class="glass-spec spec-right">
+                <span class="spec-kicker">Audio Backup</span>
+                <strong>16 kHz Voice ID</strong>
+                <small>Resemblyzer Biometrics</small>
+            </div>
+        </div>
+    </header>
+
+    <!-- Chapter 2: Hardware-Grade Metric Highlights (Dark) -->
+    <section id="overview" class="metrics-chapter">
+        <div class="container">
+            <div class="chapter-header centered reveal-up">
+                <p class="eyebrow-blue">Biometric Precision</p>
+                <h2>Built for the speed of a real classroom.</h2>
+                <p class="chapter-lead">
+                    Replace five-minute manual roll calls with a single snapshot or sequential audio check-in.
+                    Every identity is verified against encrypted vector signatures stored in PostgreSQL.
+                </p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-item reveal-up">
+                    <div class="metric-number gradient-blue">128-D</div>
+                    <h3>Facial Vector Space</h3>
+                    <p>68-point facial landmark alignment mapped into 128-dimensional embeddings with a 0.6 L2 verification gate.<sup>1</sup></p>
+                </div>
+                <div class="metric-item reveal-up">
+                    <div class="metric-number gradient-emerald">16 kHz</div>
+                    <h3>Voice Biometric Match</h3>
+                    <p>Automatic silence-splitting segments sequential student roll calls and matches against enrolled d-vectors.<sup>2</sup></p>
+                </div>
+                <div class="metric-item reveal-up">
+                    <div class="metric-number gradient-silver">1 Shot</div>
+                    <h3>Full-Class Recognition</h3>
+                    <p>Upload or capture multiple classroom photos to detect every attending student concurrently with source attribution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 3: Bento Grid (Clinical Apple Light #F5F5F7) -->
+    <section id="intelligence" class="bento-chapter">
+        <div class="container">
+            <div class="chapter-header reveal-up">
+                <p class="eyebrow-dark">Multimodal Intelligence</p>
+                <h2 class="dark-heading">Two biometric engines.<br>One seamless workflow.</h2>
+            </div>
+
+            <div class="bento-grid">
+                <article class="bento-card bento-wide reveal-up">
+                    <div class="bento-copy">
+                        <span class="bento-tag">Computer Vision</span>
+                        <h3>Multi-Face Classroom Scanning</h3>
+                        <p>
+                            Capture or upload group photos right from the faculty workspace. A two-stage pipeline—Linear SVC
+                            classification paired with an open-set Euclidean distance threshold—prevents false positives.
+                        </p>
+                    </div>
+                    <div class="bento-media">
+                        <img src="{{ url_for('static', filename='img/demo/snap-teacher-flow-5.2-photo-attendance.png') }}"
+                            alt="Multi-Face Classroom Scanning">
+                    </div>
+                </article>
+
+                <article class="bento-card bento-dark reveal-up">
+                    <div class="bento-copy">
+                        <span class="bento-tag tag-cyan">Audio Biometrics</span>
+                        <h3>Sequential Voice ID</h3>
+                        <p>
+                            When lighting or camera angles aren’t ideal, switch to Voice Attendance. Students simply say
+                            “I am present” sequentially, and Librosa + Resemblyzer match speakers only against the course roster.
+                        </p>
+                    </div>
+                    <div class="bento-media compact">
+                        <img src="{{ url_for('static', filename='img/demo/snap-teacher-flow-5.1-voice-attendance.png') }}"
+                            alt="Voice ID Roll Call">
+                    </div>
+                </article>
+
+                <article class="bento-card reveal-up">
+                    <div class="bento-copy">
+                        <span class="bento-tag">Instant Onboarding</span>
+                        <h3>QR-Driven Course Enrollment</h3>
+                        <p>
+                            Every subject generates a scannable QR code and deep link. Students scan once to join a course
+                            automatically after FaceID check-in.
+                        </p>
+                    </div>
+                    <div class="bento-media compact">
+                        <img src="{{ url_for('static', filename='img/demo/snap-teacher-flow-4-share-qr-or-link.png') }}"
+                            alt="QR Course Sharing">
+                    </div>
+                </article>
+
+                <article class="bento-card bento-wide reverse reveal-up">
+                    <div class="bento-copy">
+                        <span class="bento-tag">Unified Architecture</span>
+                        <h3>Dedicated Portals for Faculty &amp; Students</h3>
+                        <p>
+                            Faculty authenticate with salted bcrypt credentials to manage subjects, run AI scans, and inspect
+                            session logs. Students sign in passwordlessly with FaceID to track live attendance percentages.
+                        </p>
+                    </div>
+                    <div class="bento-media">
+                        <img src="{{ url_for('static', filename='img/demo/snap-landing.png') }}"
+                            alt="Dual Portal Home Screen">
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 4: Interactive Faculty Spotlight (Pure Black) -->
+    <section id="teacher-journey" class="interactive-chapter">
+        <div class="container">
+            <div class="chapter-header centered reveal-up">
+                <p class="eyebrow-blue">Faculty Workflow</p>
+                <h2>Designed to stay out of your way.</h2>
+                <p class="chapter-lead">
+                    Explore every stage of the instructor experience—from subject creation to verified session records.
+                </p>
+            </div>
+
+            <div class="segmented-control" role="tablist" aria-label="Faculty workflow steps">
+                <button class="seg-btn active" data-step="0" role="tab" aria-selected="true">01 Login</button>
+                <button class="seg-btn" data-step="1" role="tab" aria-selected="false">02 Dashboard</button>
+                <button class="seg-btn" data-step="2" role="tab" aria-selected="false">03 Subjects</button>
+                <button class="seg-btn" data-step="3" role="tab" aria-selected="false">04 QR Share</button>
+                <button class="seg-btn" data-step="4" role="tab" aria-selected="false">05 Face Scan</button>
+                <button class="seg-btn" data-step="5" role="tab" aria-selected="false">06 Voice ID</button>
+                <button class="seg-btn" data-step="6" role="tab" aria-selected="false">07 Records</button>
+            </div>
+
+            <div class="spotlight-stage reveal-up">
+                <div class="spotlight-info">
+                    <span class="spotlight-badge" id="step-badge">Step 01</span>
+                    <h3 id="step-title">Secure Faculty Authentication</h3>
+                    <p id="step-desc">
+                        Sign in or register in seconds. Credentials are protected using salted bcrypt hashing and backed by
+                        resilient Supabase queries with automatic retry handling.
+                    </p>
+                    <ul class="spotlight-points" id="step-points">
+                        <li>Salted bcrypt password verification</li>
+                        <li>Dedicated Faculty Workspace &amp; session state</li>
+                    </ul>
+                </div>
+
+                <div class="spotlight-frame">
+                    <img id="step-image"
+                        src="{{ url_for('static', filename='img/demo/snap-teacher-flow-1-login.png') }}"
+                        alt="Faculty Workflow Preview"
+                        data-img-0="{{ url_for('static', filename='img/demo/snap-teacher-flow-1-login.png') }}"
+                        data-img-1="{{ url_for('static', filename='img/demo/snap-teacher-flow-2-dashboard.png') }}"
+                        data-img-2="{{ url_for('static', filename='img/demo/snap-teacher-flow-3-create-course.png') }}"
+                        data-img-3="{{ url_for('static', filename='img/demo/snap-teacher-flow-4-share-qr-or-link.png') }}"
+                        data-img-4="{{ url_for('static', filename='img/demo/snap-teacher-flow-5.2-photo-attendance.png') }}"
+                        data-img-5="{{ url_for('static', filename='img/demo/snap-teacher-flow-5.1-voice-attendance.png') }}"
+                        data-img-6="{{ url_for('static', filename='img/demo/snap-teacher-flow-5-see-stored-records.png') }}">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 5: Student Experience (Clean White) -->
+    <section id="student-journey" class="student-chapter">
+        <div class="container">
+            <div class="chapter-header centered reveal-up">
+                <p class="eyebrow-dark">Student Experience</p>
+                <h2 class="dark-heading">Passwordless from day one.</h2>
+                <p class="chapter-lead dark-muted">
+                    One quick FaceID enrollment unlocks instant portal access, QR course joining, and live attendance stats.
+                </p>
+            </div>
+
+            <div class="student-grid">
+                <div class="student-card reveal-up">
+                    <div class="student-img">
+                        <img src="{{ url_for('static', filename='img/demo/snap-student-flow-1-login.png') }}"
+                            alt="Student FaceID Check-In">
+                    </div>
+                    <span class="student-phase">Phase 01</span>
+                    <h3>FaceID Verification</h3>
+                    <p>Position your face once in the camera frame for sub-second biometric authentication—no passwords to remember.</p>
+                </div>
+
+                <div class="student-card reveal-up">
+                    <div class="student-img">
+                        <img src="{{ url_for('static', filename='img/demo/snap-student-flow-2-enroll.png') }}"
+                            alt="Student Biometric & Course Enrollment">
+                    </div>
+                    <span class="student-phase">Phase 02</span>
+                    <h3>Voice &amp; QR Enrollment</h3>
+                    <p>Optionally record a short voice sample during sign-up and join classes immediately via subject code or QR scan.</p>
+                </div>
+
+                <div class="student-card reveal-up">
+                    <div class="student-img">
+                        <img src="{{ url_for('static', filename='img/demo/snap-student-flow-3-dashboard.png') }}"
+                            alt="Student Personal Dashboard">
+                    </div>
+                    <span class="student-phase">Phase 03</span>
+                    <h3>Personal Attendance Insights</h3>
+                    <p>Track total sessions versus attended classes across every enrolled course from a clean unified dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapter 6: Tech Specs (Dark Titanium) -->
+    <section id="specs" class="specs-chapter">
+        <div class="container">
+            <div class="chapter-header reveal-up">
+                <p class="eyebrow-blue">System Architecture</p>
+                <h2>Tech Specs</h2>
+            </div>
+
+            <div class="specs-grid">
+                <div class="spec-row reveal-up">
+                    <div class="spec-label">Web &amp; UI Layer</div>
+                    <div class="spec-value">
+                        <strong>Streamlit &amp; Flask</strong>
+                        <p>Reactive Python biometric portal paired with a lightweight Flask landing architecture.</p>
+                    </div>
+                </div>
+                <div class="spec-row reveal-up">
+                    <div class="spec-label">Facial Recognition</div>
+                    <div class="spec-value">
+                        <strong>Dlib ResNet + Linear SVC</strong>
+                        <p>HOG frontal face detection, 68-point pose prediction, 128-D descriptors, and L2 verification.</p>
+                    </div>
+                </div>
+                <div class="spec-row reveal-up">
+                    <div class="spec-label">Voice Biometrics</div>
+                    <div class="spec-value">
+                        <strong>Resemblyzer &amp; Librosa</strong>
+                        <p>16 kHz resampling, silence segmentation (<code>top_db=30</code>), and cosine/dot speaker scoring.</p>
+                    </div>
+                </div>
+                <div class="spec-row reveal-up">
+                    <div class="spec-label">Database &amp; Security</div>
+                    <div class="spec-value">
+                        <strong>Supabase PostgreSQL + bcrypt</strong>
+                        <p>Relational course/attendance schema, JSONB embedding vectors, and salted password hashing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Call to Action -->
+    <section class="cta-chapter">
+        <div class="container">
+            <div class="cta-box reveal-up">
+                <img src="{{ url_for('static', filename='img/app_logo.png') }}" alt="photo_attendance Icon" class="cta-icon">
+                <h2>Experience photo_attendance today.</h2>
+                <p>Launch the AI classroom portal and mark attendance in seconds using FaceID or Voice ID.</p>
+                <a href="{{ app_url|default('http://localhost:8501') }}" class="btn-apple-primary large">
+                    Launch photo_attendance
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M9 5l7 7-7 7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apple-Style Footnotes & Minimal Footer -->
+    <footer class="apple-footer">
+        <div class="container">
+            <div class="footnotes">
+                <p>1. Facial verification uses 128-dimensional Dlib ResNet descriptors evaluated with a Euclidean distance threshold of 0.60 against enrolled student profiles.</p>
+                <p>2. Sequential Voice ID processes 16 kHz audio segments longer than 0.5 seconds and matches speaker embeddings against the active course roster at a similarity threshold of 0.65.</p>
+            </div>
+
+            <div class="footer-columns">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="{{ url_for('static', filename='img/app_logo.png') }}" alt="photo_attendance Logo">
+                        <span>photo_attendance</span>
+                    </div>
+                    <p>AI-powered classroom presence built with computer vision and voice biometrics.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#overview">Overview</a></li>
+                        <li><a href="#intelligence">Multimodal AI</a></li>
+                        <li><a href="#specs">Tech Specs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Workflows</h4>
+                    <ul>
+                        <li><a href="#teacher-journey">Faculty Portal</a></li>
+                        <li><a href="#student-journey">Student Portal</a></li>
+                        <li><a href="{{ app_url|default('http://localhost:8501') }}">Launch App</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-legal">
+                <p>Copyright &copy; 2026 photo_attendance AI. All rights reserved.</p>
+                <span>Built with Python, Streamlit, Flask &amp; Supabase</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
