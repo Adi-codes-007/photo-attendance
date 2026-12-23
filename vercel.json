@@ -4,6 +4,10 @@
     {
       "src": "landing/app.py",
       "use": "@vercel/python"
+    },
+    {
+      "src": "landing/static/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
